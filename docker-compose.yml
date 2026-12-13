@@ -1,0 +1,107 @@
+services:
+  shard1:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-ecommerce}
+      POSTGRES_USER: ${DB_USER:-ecommerce}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-ecommerce123}
+    ports:
+      - "5433:5432"
+    # max_prepared_transactions wajib aktif agar PREPARE TRANSACTION
+    # (dasar Two-Phase Commit pada Modul 4) dapat dipakai.
+    command: postgres -c max_prepared_transactions=10
+    volumes:
+      - shard1_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    mem_limit: 256m
+    cpus: 0.50
+    restart: unless-stopped
+
+  shard2:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-ecommerce}
+      POSTGRES_USER: ${DB_USER:-ecommerce}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-ecommerce123}
+    ports:
+      - "5434:5432"
+    # max_prepared_transactions wajib aktif agar PREPARE TRANSACTION
+    # (dasar Two-Phase Commit pada Modul 4) dapat dipakai.
+    command: postgres -c max_prepared_transactions=10
+    volumes:
+      - shard2_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    mem_limit: 256m
+    cpus: 0.50
+    restart: unless-stopped
+
+  shard3:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-ecommerce}
+      POSTGRES_USER: ${DB_USER:-ecommerce}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-ecommerce123}
+    ports:
+      - "5435:5432"
+    # max_prepared_transactions wajib aktif agar PREPARE TRANSACTION
+    # (dasar Two-Phase Commit pada Modul 4) dapat dipakai.
+    command: postgres -c max_prepared_transactions=10
+    volumes:
+      - shard3_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    mem_limit: 256m
+    cpus: 0.50
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      PORT: 3000
+      # Ganti menjadi 1 atau 2 untuk benchmark perbandingan, lalu reseed.
+      # Contoh: SHARD_COUNT=1 docker compose up -d --build app
+      SHARD_COUNT: ${SHARD_COUNT:-3}
+      DB_NAME: ${DB_NAME:-ecommerce}
+      DB_USER: ${DB_USER:-ecommerce}
+      DB_PASSWORD: ${DB_PASSWORD:-ecommerce123}
+      DB_QUERY_TIMEOUT_MS: ${DB_QUERY_TIMEOUT_MS:-2000}
+      DB_POOL_MAX: ${DB_POOL_MAX:-10}
+      SHARD1_HOST: shard1
+      SHARD1_PORT: 5432
+      SHARD2_HOST: shard2
+      SHARD2_PORT: 5432
+      SHARD3_HOST: shard3
+      SHARD3_PORT: 5432
+    ports:
+      - "3000:3000"
+    depends_on:
+      shard1:
+        condition: service_healthy
+      shard2:
+        condition: service_healthy
+      shard3:
+        condition: service_healthy
+    mem_limit: 256m
+    cpus: 1.00
+    restart: unless-stopped
+
+volumes:
+  shard1_data:
+  shard2_data:
+  shard3_data:
