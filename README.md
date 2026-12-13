@@ -439,7 +439,7 @@ Sesuai Buku Petunjuk Praktikum:
 - Laporan maksimal **15 halaman**, disusun dari panduan tahapan dan
   screenshot bertanda [SS] di `PANDUAN_STEP_BY_STEP.md`.
 - Presentasi dan demo **10 menit**, tautan video YouTube dikumpulkan.
-- Repositori kode: [ISI URL REPOSITORI]
+- Repositori kode: https://github.com/Zafnat21/ecommerce-sharding-zafnat
 - Video presentasi YouTube: [ISI URL YOUTUBE]
 
 Rubrik penilaian: desain data dan justifikasi 25%, kebenaran implementasi

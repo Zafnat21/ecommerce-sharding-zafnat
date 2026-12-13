@@ -252,7 +252,7 @@ h("Sumber", 12)
 p("Buku Petunjuk Praktikum Distributed Database Management System (DDBMS), Modul 0 sampai 6, mata kuliah Sistem Basis Data Terdistribusi. Kode diadaptasi dari materi tersebut untuk domain e-commerce 3 shard.")
 pdf.ln(3)
 pdf.set_font("helvetica", "", 10)
-pdf.cell(0, 5.5, "Repositori kode: [ISI URL REPOSITORI]"); pdf.ln()
+pdf.cell(0, 5.5, "Repositori kode: https://github.com/Zafnat21/ecommerce-sharding-zafnat"); pdf.ln()
 pdf.cell(0, 5.5, "Video presentasi YouTube: [ISI URL YOUTUBE]"); pdf.ln()
 
 pdf.output(OUT)

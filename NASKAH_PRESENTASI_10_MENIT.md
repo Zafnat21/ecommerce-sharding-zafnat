@@ -4,7 +4,7 @@ Distributed Database Management System (DDBMS)
 
 Nama: Zafnat Paaneah Matusal (2330511002), Kelas 7A
 Proyek: ecommerce-sharding-zafnat
-Repositori kode: [ISI URL REPOSITORI]
+Repositori kode: https://github.com/Zafnat21/ecommerce-sharding-zafnat
 Video presentasi YouTube: [ISI URL YOUTUBE]
 
 ## Persiapan sebelum merekam
