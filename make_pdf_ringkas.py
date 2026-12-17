@@ -253,7 +253,7 @@ p("Buku Petunjuk Praktikum Distributed Database Management System (DDBMS), Modul
 pdf.ln(3)
 pdf.set_font("helvetica", "", 10)
 pdf.cell(0, 5.5, "Repositori kode: https://github.com/Zafnat21/ecommerce-sharding-zafnat"); pdf.ln()
-pdf.cell(0, 5.5, "Video presentasi YouTube: [ISI URL YOUTUBE]"); pdf.ln()
+pdf.cell(0, 5.5, "Video presentasi YouTube: https://youtu.be/mfmOIZDlDVU"); pdf.ln()
 
 pdf.output(OUT)
 print(OUT, pdf.page_no(), "pages", os.path.getsize(OUT), "bytes, figures", fig_no)

@@ -440,7 +440,7 @@ Sesuai Buku Petunjuk Praktikum:
   screenshot bertanda [SS] di `PANDUAN_STEP_BY_STEP.md`.
 - Presentasi dan demo **10 menit**, tautan video YouTube dikumpulkan.
 - Repositori kode: https://github.com/Zafnat21/ecommerce-sharding-zafnat
-- Video presentasi YouTube: [ISI URL YOUTUBE]
+- Video presentasi YouTube: https://youtu.be/mfmOIZDlDVU
 
 Rubrik penilaian: desain data dan justifikasi 25%, kebenaran implementasi
 30%, pengujian kegagalan dan analisis 20%, benchmark dan analisis performa
